@@ -50,6 +50,12 @@
     }
     ul { padding-left: 20px; }
     li { margin-bottom: 6px; }
+    code {
+      background: #eef2ee;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
     .callout {
       background: #eef6f1;
       border-left: 4px solid var(--accent);
@@ -72,71 +78,97 @@
 </head>
 <body>
   <main>
-    <span class="badge">100% On-Device • Zero Cloud</span>
+    <span class="badge">Local-First • Zero Developer Servers</span>
     <h1>Privacy Policy — Grocery Agent</h1>
-    <p class="meta">Effective date: December 25, 2026 &nbsp;·&nbsp; App: Grocery Agent (Android)</p>
+    <p class="meta">Effective date: December 28, 2026 &nbsp;·&nbsp; App: Grocery Agent (Android)</p>
 
     <div class="callout">
-      <strong>Short version:</strong> Grocery Agent stores all of your pantry inventory, shopping lists,
-      preferences, and chat history strictly on your device. We do not collect, upload, sell, or share
-      your personal data. There are no accounts, no ads, and no analytics trackers.
+      <strong>Short version:</strong> Grocery Agent stores your pantry inventory, shopping lists, stores,
+      preferences, and chat history strictly on your device. We have no developer servers, no user accounts,
+      no ads, and no analytics trackers. External network requests happen <em>only</em> if you explicitly
+      choose to download a local AI model, enable your own OpenRouter API key, turn on the local MCP server,
+      or transfer a large backup over your local Wi-Fi network.
     </div>
 
     <h2>1. Information We Collect</h2>
     <p>
-      <strong>None.</strong> Grocery Agent has no developer servers, no user accounts, no cloud database,
-      no advertising SDKs, and no telemetry or crash-reporting trackers. Everything you enter stays in
-      private storage on your Android device.
+      <strong>None by the developer.</strong> Grocery Agent has no developer backend, no user accounts,
+      no cloud database, no advertising SDKs, and no telemetry or crash-reporting trackers. Everything you
+      enter stays in private storage on your Android device unless you explicitly opt into one of the
+      user-controlled features described below.
     </p>
 
     <h2>2. Local On-Device Storage &amp; Backups</h2>
     <ul>
-      <li>Pantry items, stock levels, shopping trips, household settings, and assistant conversations are stored locally using Room (SQLite) and Android DataStore inside the app’s private sandbox.</li>
+      <li>Pantry items, stock levels, stores, shopping trips, household settings, and assistant conversations are stored locally using Room (SQLite) and Android DataStore inside the app’s private sandbox.</li>
       <li>Optional Android Auto Backup / device-to-device transfer (if enabled in your phone’s system settings) may back up your pantry database and preferences to your own Google account backup. Large AI model files and caches are explicitly excluded.</li>
       <li>Exports (JSON / CSV) and imports use the Android Storage Access Framework — Grocery Agent only accesses the specific file you select and requests zero broad storage permissions.</li>
     </ul>
 
-    <h2>3. Optional AI Model Downloads (Hugging Face)</h2>
+    <h2>3. Optional On-Device AI Model Downloads (Hugging Face)</h2>
     <p>
-      Grocery Agent requests the <code>INTERNET</code> permission solely so that <strong>you can optionally
-      download</strong> an open-weight on-device AI model file (<code>.litertlm</code>) directly from
-      <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-      (for example, Gemma 4 E2B, Gemma 4 E4B, or Qwen 3 0.6B).
+      When you choose to download an open-weight on-device AI model file (<code>.litertlm</code>) directly
+      from <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+      (for example, Gemma 4 E2B or Gemma 4 E4B), your device connects directly to Hugging Face over HTTPS.
     </p>
     <ul>
-      <li>No pantry data, messages, device identifiers, or account details are ever transmitted by Grocery Agent.</li>
-      <li>As with any direct HTTPS download, Hugging Face may receive standard network request metadata (such as your IP address and requested file URL) under <a href="https://huggingface.co/privacy" target="_blank" rel="noopener noreferrer">Hugging Face’s Privacy Policy</a>.</li>
+      <li>No pantry data, messages, device identifiers, or account details are sent by Grocery Agent.</li>
+      <li>As with any direct HTTPS download, Hugging Face may receive standard request metadata (such as your IP address and requested file URL) under <a href="https://huggingface.co/privacy" target="_blank" rel="noopener noreferrer">Hugging Face’s Privacy Policy</a>.</li>
       <li>Downloaded models are verified against pinned SHA-256 checksums and executed entirely offline on your device. You may also import a local model file without using the internet at all.</li>
     </ul>
 
-    <h2>4. Voice Input &amp; Shared Text</h2>
+    <h2>4. Optional Cloud AI via OpenRouter (Bring Your Own Key)</h2>
+    <p>
+      If you optionally configure your own <strong>OpenRouter API key</strong> in
+      <strong>Settings → Configure Model → OpenRouter</strong> to use cloud AI models instead of (or
+      alongside) on-device models:
+    </p>
     <ul>
-      <li><strong>Voice Input:</strong> When you tap the microphone icon, Grocery Agent launches your device’s built-in system speech recognizer. The app does not request the <code>RECORD_AUDIO</code> permission directly.</li>
-      <li><strong>Share to Grocery Agent:</strong> Plain-text lists shared from other apps (such as WhatsApp or Notes) are handled locally inside the app and never sent to external servers.</li>
+      <li><strong>Direct connection, no developer proxy:</strong> Requests are sent directly over HTTPS from your device to <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer">OpenRouter</a> (<code>openrouter.ai</code>) and the model provider you select. Your API key and messages are never sent to Grocery Agent’s developer.</li>
+      <li><strong>What is sent when enabled:</strong> Your chat prompts, relevant conversation context, and any pantry, store, or shopping-list tool results needed to answer your request. When you enable <em>Show AI thinking (reasoning)</em>, reasoning parameters are also included in the request. When you refresh or open the model list with a key saved, the app fetches available tool-calling models from <code>openrouter.ai/api/v1/models</code>.</li>
+      <li><strong>Encrypted key storage:</strong> Your API key is encrypted locally on your device using Android Keystore (AES-256-GCM) before being saved in DataStore, and is excluded from pantry backup exports (<code>.grocery.json</code> / CSV / QR).</li>
+      <li><strong>Third-party terms:</strong> Data processed through OpenRouter is governed by <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener noreferrer">OpenRouter’s Privacy Policy</a> and the selected model provider’s privacy terms.</li>
+      <li><strong>Your control:</strong> OpenRouter mode is off by default. You can switch back to offline/on-device AI (<strong>Make active</strong>), disable thinking mode, or clear your saved API key anytime in <strong>Settings → Configure Model</strong>.</li>
     </ul>
 
-    <h2>5. AI-Generated Content Notice</h2>
+    <h2>5. Camera (QR Scanning), Voice Input &amp; Local Transfers</h2>
+    <ul>
+      <li><strong>Camera for Offline QR Scanning (Optional):</strong> Grocery Agent requests the <code>CAMERA</code> permission at runtime <em>only</em> when you tap <strong>Scan QR Code</strong>. Camera frames are processed strictly in memory on your device using ZXing — images and video are never recorded, saved, or uploaded.</li>
+      <li><strong>QR Images from Gallery:</strong> Selecting a QR screenshot uses the Android system photo picker with no broad storage permission.</li>
+      <li><strong>Ephemeral Local Wi-Fi Link QR (Full Backups):</strong> When a full pantry backup exceeds the static QR code size limit, the app may temporarily start a local HTTP server on a free port with a random 128-bit token (auto-expiring after 3 minutes or immediately when closed) so a second device on the same private Wi-Fi/hotspot can fetch the backup directly. Transfers are restricted to private/loopback IPv4 addresses and never leave your local network.</li>
+      <li><strong>Voice Input:</strong> When you tap the microphone icon, Grocery Agent launches your device’s built-in system speech recognizer. The app does not request the <code>RECORD_AUDIO</code> permission directly.</li>
+      <li><strong>Share &amp; Import:</strong> Shopping lists, <code>.grocery.json</code> backups, and <code>GA1:</code> share codes shared from or to other apps are handled locally on your device via Android’s Share Sheet and never sent to developer servers.</li>
+    </ul>
+
+    <h2>6. External Agents (Google AppFunctions &amp; Local MCP Server)</h2>
+    <ul>
+      <li><strong>Google AppFunctions (Android 16+):</strong> Exposes pantry tools locally to supported system assistants on your device using Android’s built-in AppFunctions framework. Tool execution obeys your chosen access mode (Read-Only or Direct Apply).</li>
+      <li><strong>Local MCP Server (Opt-In, Off by Default):</strong> When you explicitly enable the Local MCP Server in <strong>Settings → Advanced &amp; Integrations → External Agents</strong>, Grocery Agent runs a user-initiated <code>specialUse</code> foreground service (with a persistent notification and one-tap <strong>Stop</strong> button; uses optional <code>POST_NOTIFICATIONS</code> permission) exposing a Bearer-token-protected HTTP MCP endpoint bound to <code>127.0.0.1</code> (or your local Wi-Fi only if you explicitly enable LAN mode). External MCP clients you choose to connect receive only the data you authorize them to query.</li>
+    </ul>
+
+    <h2>7. AI-Generated Content Notice</h2>
     <p>
-      Responses, parsed grocery lists, and recipe suggestions are generated locally on your device by the
-      AI model you choose to install. On-device AI outputs may occasionally contain inaccuracies. Please
-      review every proposed pantry or shopping-list update before confirming, and always verify ingredients,
-      quantities, and allergen details.
+      Responses, parsed grocery lists, and recipe suggestions are generated by whichever local or
+      user-configured OpenRouter model you choose. AI outputs may occasionally contain inaccuracies.
+      Please review every proposed pantry or shopping-list update before confirming, and always verify
+      ingredients, quantities, and allergen details.
     </p>
 
-    <h2>6. Children’s Privacy</h2>
+    <h2>8. Children’s Privacy</h2>
     <p>
       Grocery Agent does not knowingly collect personal information from anyone, including children under 13,
-      because the app does not collect or transmit personal information at all.
+      because the developer does not collect or store personal information at all.
     </p>
 
-    <h2>7. Your Control &amp; Data Deletion</h2>
+    <h2>9. Your Control &amp; Data Deletion</h2>
     <p>
       You own and control all data inside Grocery Agent. You can export your pantry anytime (Settings →
-      Export Backup or CSV), reset your catalog, delete downloaded AI models inside Local AI Model Manager,
-      or permanently delete all app data by clearing the app’s storage or uninstalling Grocery Agent.
+      Export Backup or CSV), reset your catalog, delete downloaded AI models inside Settings → Configure Model,
+      remove any saved OpenRouter API key, turn off the Local MCP Server, or permanently delete all app data
+      by clearing the app’s storage or uninstalling Grocery Agent.
     </p>
 
-    <h2>8. Changes to This Policy</h2>
+    <h2>10. Changes to This Policy</h2>
     <p>
       If future versions of Grocery Agent change how data is handled, this page and the effective date above
       will be updated accordingly.
