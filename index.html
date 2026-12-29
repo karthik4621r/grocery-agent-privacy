@@ -80,7 +80,7 @@
   <main>
     <span class="badge">Local-First • Zero Developer Servers</span>
     <h1>Privacy Policy — Grocery Agent</h1>
-    <p class="meta">Effective date: December 28, 2026 &nbsp;·&nbsp; App: Grocery Agent (Android)</p>
+    <p class="meta">Effective date: December 29, 2026 &nbsp;·&nbsp; App: Grocery Agent (Android)</p>
 
     <div class="callout">
       <strong>Short version:</strong> Grocery Agent stores your pantry inventory, shopping lists, stores,
@@ -105,9 +105,11 @@
       <li>Exports (JSON / CSV) and imports use the Android Storage Access Framework — Grocery Agent only accesses the specific file you select and requests zero broad storage permissions.</li>
     </ul>
 
-    <h2>3. Optional On-Device AI Model Downloads (Hugging Face)</h2>
+    <h2>3. Optional On-Device AI Model Downloads (Hugging Face — Experimental)</h2>
     <p>
-      When you choose to download an open-weight on-device AI model file (<code>.litertlm</code>) directly
+      On-device AI models are currently marked <strong>Experimental</strong> and recommended only for devices
+      with <strong>more than 6 GB of RAM</strong>. When you choose to download an open-weight on-device AI
+      model file (<code>.litertlm</code>) directly
       from <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer">Hugging Face</a>
       (for example, Gemma 4 E2B or Gemma 4 E4B), your device connects directly to Hugging Face over HTTPS.
     </p>
@@ -140,10 +142,10 @@
       <li><strong>Share &amp; Import:</strong> Shopping lists, <code>.grocery.json</code> backups, and <code>GA1:</code> share codes shared from or to other apps are handled locally on your device via Android’s Share Sheet and never sent to developer servers.</li>
     </ul>
 
-    <h2>6. External Agents (Google AppFunctions &amp; Local MCP Server)</h2>
+    <h2>6. Local MCP Server &amp; External Agents</h2>
     <ul>
-      <li><strong>Google AppFunctions (Android 16+):</strong> Exposes pantry tools locally to supported system assistants on your device using Android’s built-in AppFunctions framework. Tool execution obeys your chosen access mode (Read-Only or Direct Apply).</li>
-      <li><strong>Local MCP Server (Opt-In, Off by Default):</strong> When you explicitly enable the Local MCP Server in <strong>Settings → Advanced &amp; Integrations → External Agents</strong>, Grocery Agent runs a user-initiated <code>specialUse</code> foreground service (with a persistent notification and one-tap <strong>Stop</strong> button; uses optional <code>POST_NOTIFICATIONS</code> permission) exposing a Bearer-token-protected HTTP MCP endpoint bound to <code>127.0.0.1</code> (or your local Wi-Fi only if you explicitly enable LAN mode). External MCP clients you choose to connect receive only the data you authorize them to query.</li>
+      <li><strong>Local MCP Server (Opt-In, Off by Default · Free for a Limited Time):</strong> When you explicitly enable the Local MCP Server in <strong>Settings → Advanced &amp; Integrations → Local MCP Server</strong>, Grocery Agent runs a user-initiated <code>specialUse</code> foreground service (with a persistent notification and one-tap <strong>Stop</strong> button; uses optional <code>POST_NOTIFICATIONS</code> permission) exposing a Bearer-token-protected HTTP MCP endpoint bound to <code>127.0.0.1</code> (or your local Wi-Fi only if you explicitly enable LAN mode). External MCP clients you choose to connect receive only the data you authorize them to query.</li>
+      <li><strong>Google AppFunctions (Android 16+, Feature-Flagged):</strong> Currently disabled by default. When enabled in future builds, it exposes pantry tools locally to supported system assistants on your device using Android’s built-in AppFunctions framework and obeys your chosen access mode (Read-Only or Direct Apply).</li>
     </ul>
 
     <h2>7. AI-Generated Content Notice</h2>
